@@ -13,34 +13,42 @@ function App() {
   }
 
   return (
-    <div style={{ maxWidth: '600px', margin: '0 auto', padding: '2rem' }}>
-      <h1>Sistema de Soporte</h1>
-      <p>Ingresa el texto de tu ticket para procesarlo automáticamente.</p>
+    <div className="app-container">
+      <div className="card">
+        <h1 className="title">Sistema de Soporte</h1>
+        <p className="subtitle">Ingresa el texto de tu ticket para procesarlo automáticamente.</p>
 
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-        <textarea
-          value={ticketText}
-          onChange={(e) => setTicketText(e.target.value)}
-          placeholder="Ej: Tengo problemas de lentitud en la plataforma..."
-          rows={5}
-          style={{ width: '100%', padding: '0.5rem', fontSize: '1rem' }}
-        />
-        <button type="submit" style={{ padding: '0.5rem 1rem', fontSize: '1rem', cursor: 'pointer' }}>
-          Procesar Ticket
-        </button>
-      </form>
+        <form onSubmit={handleSubmit} className="ticket-form">
+          <textarea
+            value={ticketText}
+            onChange={(e) => setTicketText(e.target.value)}
+            placeholder="Ej: Tengo problemas de lentitud en la plataforma..."
+            rows={5}
+            className="ticket-textarea"
+          />
+          <button type="submit" className="submit-button">
+            Procesar Ticket
+          </button>
+        </form>
 
-      {result && (
-        <div style={{ marginTop: '2rem', padding: '1rem', border: '1px solid #ccc', borderRadius: '4px' }}>
-          <h2>Resultado del Procesamiento</h2>
-          <p>
-            Categoría detectada: <strong style={{ textTransform: 'uppercase', color: '#0066cc' }}>{result.category}</strong>
-          </p>
-          <p>
-            Prioridad asignada: <strong style={{ textTransform: 'uppercase', color: result.priority === 'high' ? '#cc0000' : result.priority === 'medium' ? '#cc6600' : '#009900' }}>{result.priority}</strong>
-          </p>
-        </div>
-      )}
+        {result && (
+          <div className="result-card">
+            <h2 className="result-title">Resultado del Procesamiento</h2>
+            <div className="badges-container">
+              <div className="result-item">
+                <span className="result-label">Categoría detectada:</span>
+                <span className="badge category-badge">{result.category}</span>
+              </div>
+              <div className="result-item">
+                <span className="result-label">Prioridad asignada:</span>
+                <span className={`badge priority-${result.priority}`}>
+                  {result.priority}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
